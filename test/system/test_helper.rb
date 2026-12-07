@@ -10,6 +10,35 @@ Capybara.configure do |config|
   config.always_include_port = true
 end
 
+# Capybara 3.40.0 resets Chrome by clearing the data of the "*" origin, which Chrome 158 rejects. Clear the cookies and
+# the reset page's local storage instead, as teamcapybara/capybara#2868 does. Remove once a Capybara release has it.
+module ChromeResetOrigin
+  def reset!
+    @reset_origin = reset_origin if @browser
+    super
+  end
+
+  private
+
+  def execute_cdp(cmd, params = {})
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError
+    raise unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    super("Network.clearBrowserCookies")
+    super(cmd, origin: @reset_origin, storageTypes: "local_storage") if @reset_origin && clear_all_storage?
+  end
+
+  def reset_origin
+    origin = Addressable::URI.parse(current_url)&.origin
+    origin if origin&.start_with?("http")
+  rescue Selenium::WebDriver::Error::WebDriverError
+    nil
+  end
+end
+
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeResetOrigin)
+
 class ApplicationSystemTest < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome do |option|
     option.add_argument "no-sandbox"
