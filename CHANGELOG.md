@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-22
+
 ### Changed
 
 - `<awc-popover>`'s title is medium weight, `--awc-font-size-3` on a 20px line, and no longer takes the header's font. The header's text color comes from `--awc-popover-header-text` ([#468](https://github.com/Ambiki/impulse_view_components/pull/468))
@@ -349,7 +351,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Everything!
 
-[unreleased]: https://github.com/Ambiki/impulse_view_components/compare/v0.11.1...HEAD
+[unreleased]: https://github.com/Ambiki/impulse_view_components/compare/v0.11.2...HEAD
+[0.11.2]: https://github.com/Ambiki/impulse_view_components/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/Ambiki/impulse_view_components/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/Ambiki/impulse_view_components/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/Ambiki/impulse_view_components/compare/v0.9.1...v0.10.0
